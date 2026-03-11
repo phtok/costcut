@@ -1,10 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useScanStore } from "@/lib/store";
 import { CostItem, CostStatus } from "@/lib/types";
 import { formatCHF } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ProgressBar } from "@/components/ProgressBar";
 import { LiveTotals } from "@/components/LiveTotals";
 import { ArrowRight, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
@@ -81,7 +81,8 @@ function ReviewRow({ item }: { item: CostItem }) {
 }
 
 export function ReviewStep() {
-  const { items, setStep } = useScanStore();
+  const router = useRouter();
+  const { items } = useScanStore();
 
   const cancelCount = items.filter((i) => i.status === "cancel").length;
   const reviewCount = items.filter((i) => i.status === "review").length;
@@ -118,7 +119,7 @@ export function ReviewStep() {
 
         <Button
           className="w-full bg-emerald-500 hover:bg-emerald-400 text-white text-base font-bold py-6 rounded-2xl"
-          onClick={() => setStep("result")}
+          onClick={() => router.push("/result")}
         >
           See my savings
           <ArrowRight className="ml-2 w-4 h-4" />

@@ -114,7 +114,7 @@ function AddCustomItem({ category }: { category: Category }) {
 }
 
 export function CostsStep() {
-  const { items, selectedCategories, setStep } = useScanStore();
+  const { items, selectedCategories, setCheckStep } = useScanStore();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
   const byCategory = selectedCategories.map((cat) => ({
@@ -180,7 +180,7 @@ export function CostsStep() {
         <Button
           className="w-full bg-emerald-500 hover:bg-emerald-400 text-white text-base font-bold py-6 rounded-2xl"
           disabled={items.length === 0}
-          onClick={() => setStep("review")}
+          onClick={() => setCheckStep("review")}
         >
           Review my costs
           <ArrowRight className="ml-2 w-4 h-4" />

@@ -23,7 +23,7 @@ const STEPS_EXPLAINER = [
 ];
 
 export function IntroStep() {
-  const setStep = useScanStore((s) => s.setStep);
+  const setCheckStep = useScanStore((s) => s.setCheckStep);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-16">
@@ -55,7 +55,7 @@ export function IntroStep() {
 
         <Button
           className="w-full bg-emerald-500 hover:bg-emerald-400 text-white text-base font-bold py-6 rounded-2xl"
-          onClick={() => setStep("categories")}
+          onClick={() => setCheckStep("categories")}
         >
           Let's go
           <ArrowRight className="ml-2 w-4 h-4" />

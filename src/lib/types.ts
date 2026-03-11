@@ -21,21 +21,7 @@ export interface CostItem {
   icon?: string;
 }
 
-export type ScanStep =
-  | "landing"
-  | "intro"
-  | "categories"
-  | "costs"
-  | "review"
-  | "result"
-  | "dashboard";
-
-export interface ScanState {
-  step: ScanStep;
-  selectedCategories: Category[];
-  items: CostItem[];
-  monthlyIncome: number | null;
-}
+export type CheckStep = "intro" | "categories" | "costs" | "review";
 
 export interface ScanSummary {
   totalMonthly: number;

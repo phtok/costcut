@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AiChat } from "@/components/AiChat";
 
 export const metadata: Metadata = {
   title: "CostLeak — Find your money leaks",
@@ -19,7 +20,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <AiChat />
+      </body>
     </html>
   );
 }
